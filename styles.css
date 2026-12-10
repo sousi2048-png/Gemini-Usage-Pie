@@ -1,0 +1,356 @@
+/* Gemini Usage Pie — Styles */
+
+#gup-root {
+  --gup-pie-bg: rgba(255, 255, 255, 0.1);
+  --gup-pie-ring: rgba(255, 255, 255, 0.24);
+  --gup-pie-ring-hover: rgba(255, 255, 255, 0.52);
+  --gup-short-color: #4ea8ff;
+  --gup-weekly-color: #b68cff;
+  --gup-warn-color: #f59e0b;
+  --gup-danger-color: #f87171;
+  --gup-muted-color: rgba(255, 255, 255, 0.35);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 8px;
+  padding: 2px 4px;
+  border-radius: 999px;
+  pointer-events: auto;
+  vertical-align: middle;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+}
+
+#gup-root.gup-light {
+  --gup-pie-bg: rgba(15, 23, 42, 0.08);
+  --gup-pie-ring: rgba(15, 23, 42, 0.2);
+  --gup-pie-ring-hover: rgba(15, 23, 42, 0.45);
+  --gup-short-color: #1a73e8;
+  --gup-weekly-color: #7c3aed;
+  --gup-warn-color: #d97706;
+  --gup-danger-color: #dc2626;
+  --gup-muted-color: rgba(15, 23, 42, 0.35);
+}
+
+#gup-root.gup-hidden {
+  display: none !important;
+}
+
+.gup-pie-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+  padding: 2px;
+  margin: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  outline: none;
+  transition: transform 0.16s cubic-bezier(0.2, 0, 0, 1), background-color 0.16s ease;
+}
+
+.gup-pie-btn:hover,
+.gup-pie-btn:focus-visible {
+  transform: scale(1.1);
+  background: rgba(128, 128, 128, 0.16);
+}
+
+.gup-pie-btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--gup-short-color);
+}
+
+.gup-pie-btn:active {
+  transform: scale(0.96);
+}
+
+.gup-pie-svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  overflow: visible;
+}
+
+.gup-pie-bg {
+  fill: var(--gup-pie-bg);
+}
+
+.gup-pie-slice {
+  fill: none;
+  stroke: var(--gup-short-color);
+  stroke-width: 11;
+  transition: stroke-dasharray 0.35s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
+}
+
+.gup-pie-btn[data-scope="weekly"] .gup-pie-slice {
+  stroke: var(--gup-weekly-color);
+}
+
+.gup-pie-ring {
+  fill: none;
+  stroke: rgba(78, 168, 255, 0.45);
+  stroke-width: 1.35;
+  transition: stroke 0.16s ease;
+}
+
+.gup-pie-btn[data-scope="weekly"] .gup-pie-ring {
+  stroke: rgba(182, 140, 255, 0.45);
+}
+
+#gup-root.gup-light .gup-pie-ring {
+  stroke: rgba(26, 115, 232, 0.4);
+}
+
+#gup-root.gup-light .gup-pie-btn[data-scope="weekly"] .gup-pie-ring {
+  stroke: rgba(124, 58, 237, 0.4);
+}
+
+.gup-pie-btn:hover .gup-pie-ring,
+.gup-pie-btn:focus-visible .gup-pie-ring {
+  stroke: var(--gup-pie-ring-hover);
+}
+
+.gup-pie-center-mark {
+  fill: var(--gup-muted-color);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.gup-pie-btn.gup-state-error .gup-pie-center-mark,
+.gup-pie-btn.gup-state-unavailable .gup-pie-center-mark {
+  opacity: 1;
+}
+
+.gup-pie-btn.gup-state-error .gup-pie-ring,
+.gup-pie-btn.gup-state-unavailable .gup-pie-ring {
+  stroke-dasharray: 3 2.5;
+}
+
+@keyframes gup-pulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+#gup-root.gup-loading .gup-pie-svg {
+  animation: gup-pulse 1.15s ease-in-out infinite;
+}
+
+/* Floating Tooltip Portal (mounted on document.body) */
+#gup-tooltip {
+  --gup-tt-bg: #1e1f22;
+  --gup-tt-border: rgba(255, 255, 255, 0.14);
+  --gup-tt-text: #f1f3f4;
+  --gup-tt-sub: #aeb3bb;
+  --gup-tt-track: rgba(255, 255, 255, 0.11);
+  --gup-tt-divider: rgba(255, 255, 255, 0.09);
+  --gup-tt-pill-bg: rgba(255, 255, 255, 0.08);
+  --gup-tt-shadow: 0 12px 32px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.32);
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  width: 272px;
+  padding: 13px 14px 11px;
+  border-radius: 14px;
+  background: var(--gup-tt-bg);
+  border: 1px solid var(--gup-tt-border);
+  box-shadow: var(--gup-tt-shadow);
+  color: var(--gup-tt-text);
+  font-family: "Google Sans", "Hiragino Sans", "Yu Gothic UI", system-ui, -apple-system, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.45;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+#gup-tooltip.gup-light {
+  --gup-tt-bg: #ffffff;
+  --gup-tt-border: rgba(15, 23, 42, 0.12);
+  --gup-tt-text: #1f2328;
+  --gup-tt-sub: #5f6368;
+  --gup-tt-track: rgba(15, 23, 42, 0.08);
+  --gup-tt-divider: rgba(15, 23, 42, 0.08);
+  --gup-tt-pill-bg: rgba(15, 23, 42, 0.05);
+  --gup-tt-shadow: 0 12px 30px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+#gup-tooltip.gup-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.gup-tt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.gup-tt-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.gup-tt-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.gup-tt-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gup-tt-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gup-tt-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--gup-tt-pill-bg);
+  color: var(--gup-tt-sub);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.gup-tt-metrics {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.gup-tt-pct-group {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.gup-tt-pct {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.gup-tt-pct-label {
+  font-size: 11.5px;
+  color: var(--gup-tt-sub);
+}
+
+.gup-tt-remaining {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gup-tt-sub);
+  font-variant-numeric: tabular-nums;
+}
+
+.gup-tt-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--gup-tt-track);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.gup-tt-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  width: 0%;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.gup-tt-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--gup-tt-pill-bg);
+  margin-bottom: 9px;
+}
+
+.gup-tt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.gup-tt-row-label {
+  color: var(--gup-tt-sub);
+  flex-shrink: 0;
+}
+
+.gup-tt-row-val {
+  color: var(--gup-tt-text);
+  font-weight: 500;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.gup-tt-message {
+  font-size: 12px;
+  color: var(--gup-tt-sub);
+  margin: 2px 0 10px;
+  line-height: 1.5;
+}
+
+.gup-tt-link {
+  color: #60a5fa;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#gup-tooltip.gup-light .gup-tt-link {
+  color: #1a73e8;
+}
+
+.gup-tt-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--gup-tt-divider);
+  font-size: 11px;
+  color: var(--gup-tt-sub);
+}
+
+.gup-tt-other {
+  font-variant-numeric: tabular-nums;
+}
