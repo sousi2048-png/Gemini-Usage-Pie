@@ -2,6 +2,18 @@
 
 Gemini のサイドバーに使用量を表示する、Google Chrome と Brave 向けの非公式拡張機能です。[Gemini を開く](https://gemini.google.com/)
 
+## 実際の表示
+
+### サイドバーの通常表示
+
+<img src="docs/screenshots/sidebar.png" width="300" alt="Gemini ロゴの右に青い5時間枠と紫の週制限の円グラフが並んだサイドバー">
+
+### 円グラフにカーソルを合わせたとき
+
+| 左の円グラフ（5時間枠） | 右の円グラフ（週制限） |
+| --- | --- |
+| <img src="docs/screenshots/five-hour-usage.png" width="360" alt="5時間枠の詳細。使用済み2%、残り98%、リセット日時とリセットまでの時間が表示されている"> | <img src="docs/screenshots/weekly-usage.png" width="360" alt="週制限の詳細。使用済み0.9%、残り99.1%、リセット日時とリセットまでの時間が表示されている"> |
+
 ## インストール
 
 1. GitHub の **Code → Download ZIP** から取得し、ZIP を解凍します。Git でクローンしても使えます。
