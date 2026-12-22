@@ -265,8 +265,8 @@
       if (typeof p.percentageUsed !== "number" || !Number.isFinite(p.percentageUsed)) {
         continue;
       }
-      // GraphQL returns a 0..1 fraction (Google's UsagePageSurface multiplies by 100)
-      const rawPct = p.percentageUsed > 1 ? p.percentageUsed : p.percentageUsed * 100;
+      // GraphQL uses 1 for 100%, and a value above 1 means usage exceeded the limit.
+      const rawPct = p.percentageUsed * 100;
       const pct = clampPct(Math.round(rawPct * 10) / 10);
       const parsedReset = p.windowRefreshesAt ? Date.parse(p.windowRefreshesAt) : NaN;
       const bucket = {

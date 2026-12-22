@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Gemini Usage Pie",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Geminiのロゴの右隣に、現在の使用量（5時間枠）と週制限の円グラフを表示し、ホバーで詳細な数値とリセット時刻を確認できる拡張機能",
   "permissions": [
     "storage"
